@@ -270,3 +270,14 @@ html { scrollbar-color: #ffffff2a transparent; }
   background: linear-gradient(100deg, color-mix(in srgb, var(--prism-accent) 50%, #ffd0ea), color-mix(in srgb, var(--prism-accent) 70%, #fff)); }
 .top-nav .navbar-brand { filter: drop-shadow(0 0 4px color-mix(in srgb, var(--prism-accent) 80%, transparent))
   drop-shadow(0 0 12px color-mix(in srgb, var(--prism-accent) 45%, transparent)); }
+
+/* ---------- Stacking: backdrop-filter makes each panel its own layer, which would
+   trap open menus under the cards that follow it. Lift whatever holds an open menu. ---------- */
+.filtered-list-toolbar, .sidebar-toolbar { position: relative; z-index: 20; }
+.sidebar-toolbar { position: sticky; }
+:is(.filtered-list-toolbar, .sidebar-toolbar, .card, .detail-header, .list-group-item, .sidebar, .sticky.detail-header):has(.dropdown-menu.show, .show > .dropdown-menu, .react-select__menu, .popover) {
+  z-index: 1030 !important; }
+:is(.card, .list-group-item):has(.dropdown-menu.show, .react-select__menu) { position: relative; }
+/* Menus Stash marks bg-secondary keep the menu glass, not the clear chip fill. */
+.dropdown-menu.bg-secondary, .bg-secondary.dropdown-menu {
+  background: var(--p-glass), color-mix(in srgb, var(--p-base) 96%, transparent) !important; }
