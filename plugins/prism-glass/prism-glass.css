@@ -154,6 +154,18 @@ button.collapse-button.btn-primary, .detail-expand-collapse .btn-primary {
 .btn.minimal, a.minimal, button.minimal { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
 .btn.minimal:hover:not(:disabled), a.minimal:hover:not(:disabled), button.minimal:hover:not(:disabled) { background: var(--p-clear-hover) !important; }
 
+/* Buttons Stash draws without a background (icon overlays, favourites, dividers):
+   keep them clear instead of glass or accent. */
+.preview-button button.btn, .tag-item .btn, button.btn.favorite-button, .tag-card button.btn.favorite-button,
+.details-divider button, .scene-divider button, .gallery-divider button, .scrubber-button,
+.setup-wizard .password-field-group .show-password-button, .slick-dots li button,
+.three-state-checkbox button.btn, .string-list-input .btn.drag-handle, .rating-stars button,
+.count-button button, .filter-visible-button:not(.active), .video-js .vjs-big-play-button,
+.sidebar-list-filter .exclude-button, .selectable-filter .exclude-button, button.collapse-button {
+  background: transparent !important; border-color: transparent !important; box-shadow: none !important; filter: none; }
+.preview-button button.btn:hover, button.btn.favorite-button:hover, .count-button:hover { background: transparent !important; }
+.preview-button button.btn svg { filter: drop-shadow(0 0 6px #000a); }
+
 /* ---------- Inputs ---------- */
 .form-control, .text-input, .input-control, div.react-select__control, .custom-select, textarea,
 .clearable-text-field, .scraper-menu .dropdown-menu .scraper-filter-container .clearable-text-field,

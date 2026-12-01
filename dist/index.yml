@@ -2,7 +2,7 @@
   name: Prism Glass Theme
   metadata:
     description: Frosted-glass dark theme with one accent colour, after Cadence Studio's Prism theme. Pick the accent in this plugin's settings.
-  version: 1.2.0
-  date: "2026-12-01 20:34:18"
+  version: 1.2.1
+  date: "2026-12-01 20:40:14"
   path: prism-glass.zip
-  sha256: 4995022ad4dc64974d5d8b41f52d91362a78c466312a3ca3973bc5c683fd951e
+  sha256: 94f6197f6e3e1c8116c4864fa079fa09771def0f4dd3434e3816d1774c6dff33
