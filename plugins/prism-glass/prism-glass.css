@@ -1,5 +1,5 @@
 /* Prism (glass) for Stash, after Cadence Studio's Prism theme.
-   Pick an accent by changing --prism-accent below. Cadence's Prism swatches:
+   Pick the accent in Settings > Plugins > Prism Glass Theme (or change --prism-accent below). Cadence's Prism swatches:
    Violet #a35cf0, Blue #4f8ff7, Teal #3fbfae, Green #4cc46a, Yellow #e8b93a,
    Orange #ee8a3c, Red #e8545a, Pink #e0569b.
    Selectors follow Stash's own stylesheets (ui/v2.5/src), which hard-code the
