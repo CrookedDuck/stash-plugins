@@ -1,0 +1,7 @@
+name: Prism Glass Theme
+description: Frosted-glass dark theme with one accent colour, after Cadence Studio's Prism theme. Change --prism-accent at the top of prism-glass.css to pick a colour.
+version: 1.0.0
+url: https://github.com/CrookedDuck/stash-plugins
+ui:
+  css:
+    - prism-glass.css
