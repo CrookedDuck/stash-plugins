@@ -255,3 +255,18 @@ html { scrollbar-color: #ffffff2a transparent; }
   * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
   .card, .detail-header, .filtered-list-toolbar, .navbar.top-nav, .modal-content, .dropdown-menu, .popover { background: var(--p-panel) !important; }
 }
+
+
+/* ---------- Neon stash-box mark beside the Stash name, after Cadence's wave crest ---------- */
+.top-nav .navbar-brand .brand-link { position: relative; display: inline-flex !important; align-items: center; gap: 8px;
+  font-weight: 700; letter-spacing: -.01em; }
+.top-nav .navbar-brand .brand-link::before, .top-nav .navbar-brand .brand-link::after {
+  content: ""; width: 24px; height: 24px; flex: none;
+  -webkit-mask: var(--p-mark) center / contain no-repeat; mask: var(--p-mark) center / contain no-repeat; }
+.top-nav .navbar-brand .brand-link::before { --p-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 10v12l12 6 12-6V10M16 16v12' fill='none' stroke='%23000' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M6.5 20.5c2.2 2.4 4.3 1.6 6-.6s3.6-2.4 5.6-.4 4 2 5.6-.6 2.6-2.4 2.2-1.6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='7.2' r='1.7'/%3E%3C/svg%3E");
+  background: linear-gradient(100deg, color-mix(in srgb, var(--prism-accent) 30%, #ff8fc8) 15%, var(--prism-accent) 85%); }
+.top-nav .navbar-brand .brand-link::after { --p-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 10 16 4l12 6-12 6z' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E");
+  position: absolute; left: .75rem; top: 50%; transform: translateY(-50%);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--prism-accent) 50%, #ffd0ea), color-mix(in srgb, var(--prism-accent) 70%, #fff)); }
+.top-nav .navbar-brand { filter: drop-shadow(0 0 4px color-mix(in srgb, var(--prism-accent) 80%, transparent))
+  drop-shadow(0 0 12px color-mix(in srgb, var(--prism-accent) 45%, transparent)); }
