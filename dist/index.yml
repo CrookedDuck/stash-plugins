@@ -1,0 +1,8 @@
+- id: prism-glass
+  name: Prism Glass Theme
+  metadata:
+    description: Frosted-glass dark theme with one accent colour, after Cadence Studio's Prism theme. Change --prism-accent at the top of prism-glass.css to pick a colour.
+  version: 1.0.0
+  date: "2026-12-01 20:26:52"
+  path: prism-glass.zip
+  sha256: b8a1dbf489f8d0980505344cd3a0d7e12947698a6b94eb4708fb8656b1f851b9
