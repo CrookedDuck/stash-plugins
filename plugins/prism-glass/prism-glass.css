@@ -1,24 +1,33 @@
 /* Prism (glass) for Stash, after Cadence Studio's Prism theme.
-   Paste into Stash: Settings > Interface > Custom CSS (tick "Custom CSS enabled").
    Pick an accent by changing --prism-accent below. Cadence's Prism swatches:
    Violet #a35cf0, Blue #4f8ff7, Teal #3fbfae, Green #4cc46a, Yellow #e8b93a,
-   Orange #ee8a3c, Red #e8545a, Pink #e0569b. */
+   Orange #ee8a3c, Red #e8545a, Pink #e0569b.
+   Selectors follow Stash's own stylesheets (ui/v2.5/src), which hard-code the
+   Blueprint palette: #202b33 body, #30404d cards, #394b59 controls, #137cbd primary. */
 :root {
   --prism-accent: #a35cf0;
   --p-bg: color-mix(in oklab, var(--prism-accent) 9%, #08090c);
   --p-base: color-mix(in oklab, var(--prism-accent) 10%, #0e0f14);
   --p-panel: color-mix(in oklab, var(--prism-accent) 11%, #14151c);
-  --p-ink: #f4f5f8; --p-muted: #b3b6c2;
+  --p-panel-2: color-mix(in oklab, var(--prism-accent) 12%, #1d1f28);
+  --p-ink: #f4f5f8; --p-muted: #b3b6c2; --p-quiet: #7d8090;
   --p-strong: color-mix(in srgb, var(--prism-accent) 82%, #000);
   --p-soft: color-mix(in srgb, var(--prism-accent) 55%, #fff);
+  --p-tint: color-mix(in srgb, var(--prism-accent) 22%, #ffffff0a);
+  --p-ring: color-mix(in srgb, var(--prism-accent) 30%, transparent);
   --p-glass: linear-gradient(160deg, #ffffff12, #ffffff05 60%);
   --p-blur: blur(22px) saturate(150%);
-  --p-edge: #ffffff1a;
+  --p-edge: #ffffff1a; --p-hair: #ffffff12;
   --p-shadow: 0 20px 60px #00000066, inset 0 1px 0 #ffffff1f;
+  --p-clear: #ffffff0f; --p-clear-hover: #ffffff1a;
+  --p-well: #0000003d;
+  /* Bootstrap's own variables, for anything that reads them at runtime. */
+  --primary: var(--prism-accent); --secondary: var(--p-panel-2); --dark: var(--p-panel-2);
+  --info: var(--p-soft); --blue: var(--prism-accent);
 }
 
-/* Colour for the glass to refract. */
-body {
+/* ---------- Page and colour for the glass to refract ---------- */
+html, body {
   color: var(--p-ink);
   font-family: -apple-system, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
   background:
@@ -26,94 +35,211 @@ body {
     radial-gradient(38vw 38vw at 22% 108%, color-mix(in srgb, var(--prism-accent) 30%, #3a7bd5 25%), transparent 70%),
     var(--p-bg) fixed !important;
 }
-a, .btn-link { color: var(--p-soft); }
-::selection { background: color-mix(in srgb, var(--prism-accent) 55%, transparent); }
-.text-muted { color: var(--p-muted) !important; }
+a { color: var(--p-soft); }
+.btn.link, .btn-link, .details-divider button, .scene-divider button, .gallery-divider button,
+.scrubber-button, .nav-tabs .nav-link.active, .text-primary, .text-info { color: var(--p-soft) !important; }
+.text-muted, .detail-item-title, .detail-header .alias-head, .identify-source-editor .default-value,
+.three-state-checkbox.unset .label { color: var(--p-muted) !important; }
+::selection, textarea::selection, input::selection { background: color-mix(in srgb, var(--prism-accent) 55%, transparent) !important; color: #fff; }
+:focus-visible { outline-color: var(--prism-accent); }
+h1, h2, h3 { letter-spacing: -.02em; }
+hr { border-color: var(--p-edge); }
 
-/* Floating frosted top bar. */
-.navbar.bg-dark, .top-nav {
-  margin: 10px 12px 0; border-radius: 20px;
-  background: var(--p-glass), color-mix(in oklab, var(--p-base) 55%, transparent) !important;
+/* ---------- Floating frosted top bar ---------- */
+.navbar.top-nav, .navbar.bg-dark {
+  background: var(--p-glass), color-mix(in oklab, var(--p-base) 60%, transparent) !important;
   border: 1px solid var(--p-edge); box-shadow: 0 24px 60px #00000059, inset 0 1px 0 #ffffff1f;
   backdrop-filter: var(--p-blur); -webkit-backdrop-filter: var(--p-blur);
 }
-.navbar .nav-link, .navbar .btn { border-radius: 12px; }
-.navbar .nav-link.active, .navbar .active > .btn, .navbar .btn.active {
-  background: color-mix(in srgb, var(--prism-accent) 22%, #ffffff0a) !important;
-  border-color: color-mix(in srgb, var(--prism-accent) 45%, transparent) !important;
+.navbar.top-nav.fixed-top { top: 8px; left: 12px; right: 12px; border-radius: 20px; }
+.top-nav .navbar-collapse.bg-dark, .top-nav .bg-dark { background: transparent !important; }
+.top-nav .btn, .top-nav .nav-link { border-radius: 12px; }
+.top-nav .nav-link.active > .btn, .top-nav .active .btn, .top-nav .btn.active:not(.disabled) {
+  background: var(--p-tint) !important;
+  border: 1px solid color-mix(in srgb, var(--prism-accent) 45%, transparent) !important;
   box-shadow: 0 0 22px color-mix(in srgb, var(--prism-accent) 28%, transparent), inset 0 1px 0 #ffffff26 !important;
 }
 
-/* Frosted panels and cards. */
-.card, .detail-header, .filtered-list-toolbar, .list-group-item, .scene-markers-panel, .setting-section .card {
+/* ---------- Frosted panels (cards, headers, toolbars, sidebars) ---------- */
+.card, .job-table.card, .manual-header, .manual-body, .skeleton-card, .detail-header,
+.filtered-list-toolbar, .sidebar-toolbar, .sidebar-pane .sidebar, .sidebar .sidebar-footer,
+.PerformerTagger-performer, .StudioTagger-studio, .StudioTagger-tag, .TagTagger-studio, .TagTagger-tag,
+.search-item, .search-result, .list-group-item, .alert, .jumbotron, .toast {
   background: var(--p-glass), color-mix(in oklab, var(--p-panel) 48%, transparent) !important;
-  border: 1px solid var(--p-edge) !important; border-radius: 18px;
+  border-color: var(--p-edge) !important; color: var(--p-ink);
   backdrop-filter: var(--p-blur); -webkit-backdrop-filter: var(--p-blur);
-  box-shadow: var(--p-shadow); color: var(--p-ink);
+}
+.card, .skeleton-card, .job-table.card, .PerformerTagger-performer, .search-item, .alert, .toast,
+.StudioTagger-studio, .StudioTagger-tag, .TagTagger-studio, .TagTagger-tag {
+  border: 1px solid var(--p-edge) !important; border-radius: 18px; box-shadow: var(--p-shadow) !important;
 }
 .card { overflow: hidden; }
-.card:hover { border-color: color-mix(in srgb, var(--prism-accent) 45%, #ffffff1a) !important; }
-.detail-header.full-width { border-radius: 0 0 22px 22px; }
+.grid-card:hover, .scene-card:hover { border-color: color-mix(in srgb, var(--prism-accent) 45%, #ffffff1a) !important; }
+.scene-card.card.fileless, .scene-marker-card.card.fileless { background: var(--p-glass), color-mix(in oklab, var(--p-base) 70%, transparent) !important; }
+.card-header, .card-footer, .edit-filter-dialog .criterion-list .card .filter-item-header {
+  background: #ffffff08 !important; border-color: var(--p-hair) !important; }
+.filtered-list-toolbar { border-radius: 16px; border: 1px solid var(--p-edge); }
+.detail-header { border-bottom: 1px solid var(--p-edge); }
+.sidebar-pane .sidebar { border-right: 1px solid var(--p-edge) !important; }
+.sidebar-section, .sidebar-section:first-child .collapse-header,
+.sidebar-toggle-button-container .sidebar-toggle-button,
+.setting-section .setting:not(:last-child), .setting-section .setting-group:not(:last-child),
+.detail-body nav, .tagger-matched-performer-popover-extra, .selected-items-info,
+.edit-filter-dialog .filter-tags, #set-image-popover .set-image-menu-divider,
+.scraper-menu .dropdown-menu .scraper-filter-container, .sort-by-select .dropdown-menu .sort-by-filter-container {
+  border-color: var(--p-edge) !important; }
+.dropdown-divider, .scraper-menu .dropdown-menu .dropdown-divider, .sort-by-select .dropdown-menu .dropdown-divider { border-top-color: var(--p-edge) !important; }
 
-/* Menus, dialogs and popovers sit over video: frosted but nearly opaque. */
-.modal-content, .dropdown-menu, .popover, .react-select__menu, .tooltip-inner {
+/* Sticky bars that sit over scrolling content: frosted but nearly opaque. */
+.sticky.detail-header, #scene-edit-details .edit-buttons-container, #tasks-panel .tasks-panel-queue,
+#queue-viewer .queue-controls, .table-list table thead, .package-manager table thead {
+  background: var(--p-glass), color-mix(in srgb, var(--p-base) 92%, transparent) !important;
+  backdrop-filter: var(--p-blur); -webkit-backdrop-filter: var(--p-blur);
+}
+
+/* ---------- Menus, dialogs, popovers, date picker ---------- */
+.modal-content, .dropdown-menu, div.dropdown-menu, .popover, div.react-select__menu, .tooltip-inner,
+div.react-datepicker, div.react-datepicker .react-datepicker__year-dropdown,
+div.react-datepicker .react-datepicker__month-dropdown, div.react-datepicker div.react-datepicker__time-container div.react-datepicker__time {
   background: var(--p-glass), color-mix(in srgb, var(--p-base) 96%, transparent) !important;
   border: 1px solid #ffffff24 !important; border-radius: 14px; color: var(--p-ink);
   backdrop-filter: var(--p-blur); -webkit-backdrop-filter: var(--p-blur);
   box-shadow: 0 22px 50px #000000a6, inset 0 1px 0 #ffffff1f !important;
 }
-.modal-header, .modal-footer, .popover-header { background: transparent !important; border-color: var(--p-edge) !important; }
-.dropdown-item, .react-select__option { color: var(--p-ink) !important; border-radius: 8px; }
-.dropdown-item:hover, .dropdown-item:focus, .react-select__option--is-focused { background: #ffffff12 !important; }
-.dropdown-item.active, .react-select__option--is-selected { background: color-mix(in srgb, var(--prism-accent) 35%, transparent) !important; }
+.modal-content { border-radius: 20px; overflow: hidden; }
+.modal-header, .modal-body, .modal-footer, .popover-header, .popover-body,
+div.react-datepicker .react-datepicker__header, div.react-datepicker .react-datepicker-time__header,
+.scraper-menu .dropdown-menu .scraper-filter-container, .sort-by-select .dropdown-menu .sort-by-filter-container {
+  background: transparent !important; border-color: var(--p-edge) !important; color: var(--p-ink); }
+.popover .arrow::after, .bs-popover-bottom .arrow::after, .bs-popover-top .arrow::after,
+.bs-popover-left .arrow::after, .bs-popover-right .arrow::after { border-top-color: transparent; border-bottom-color: transparent; display: none; }
+.dropdown-item, .react-select__option, .display-mode-menu .dropdown-item { color: var(--p-ink) !important; border-radius: 8px; }
+.dropdown-item:hover, .dropdown-item:focus, div.react-select__menu .react-select__option--is-focused,
+.display-mode-menu .dropdown-item:hover, .saved-filter-list .dropdown-item-container .dropdown-item:hover,
+.duplicate-sub-options .duplicate-sub-option:hover { background: var(--p-clear-hover) !important; }
+.dropdown-item.active, .dropdown-item:active, .react-select__option--is-selected,
+div.react-datepicker .react-datepicker__day--selected, div.react-datepicker .react-datepicker__day--keyboard-selected {
+  background: color-mix(in srgb, var(--prism-accent) 40%, transparent) !important; color: #fff !important; }
+div.react-datepicker .react-datepicker__day, div.react-datepicker .react-datepicker__day-name,
+div.react-datepicker .react-datepicker__current-month { color: var(--p-ink) !important; }
 
-/* Glass controls: secondary is clear, primary is the accent. */
-.btn-secondary, .btn-dark, .btn-outline-secondary, .pagination .btn, .btn-group > .btn {
-  background: #ffffff0f !important; border-color: #ffffff1f !important; color: var(--p-ink) !important;
-  border-radius: 11px; box-shadow: inset 0 1px 0 #ffffff14 !important;
+/* ---------- Buttons ---------- */
+.btn { border-radius: 11px; }
+.btn-secondary, .btn-dark, .btn-outline-secondary, .btn-light, .btn-info, .btn-group > .btn-secondary,
+.modifier-options .modifier-option, .stash-id-pill a, .page-link {
+  background: var(--p-clear) !important; border-color: #ffffff1f !important; color: var(--p-ink) !important;
+  box-shadow: inset 0 1px 0 #ffffff14 !important;
 }
-.btn-secondary:hover, .btn-dark:hover, .pagination .btn:hover { background: #ffffff1a !important; border-color: #ffffff33 !important; }
-.btn-primary, .pagination .btn.active, .btn-secondary.active {
-  color: #fff !important; border-radius: 11px;
+.btn-secondary:hover, .btn-dark:hover, .btn-outline-secondary:hover, .btn-info:hover, .page-link:hover {
+  background: var(--p-clear-hover) !important; border-color: #ffffff33 !important; }
+.pagination .btn { border-left-color: var(--p-hair) !important; border-right-color: var(--p-hair) !important; }
+.btn.active:not(.disabled), .btn-secondary.active, .btn-secondary:not(:disabled):not(.disabled):active,
+.btn.active.minimal:not(.disabled) { background: var(--p-tint) !important; color: #fff !important; }
+.btn-primary, .pagination .btn.active, .page-item.active .page-link, .modifier-options .modifier-option.selected,
+.stash-id-pill span, .move-target, .nav-pills .nav-link.active, .badge-primary, .bg-primary,
+.search-result .performer-select-active .react-select__control, .search-result .studio-select-active .react-select__control {
+  color: #fff !important;
   background: linear-gradient(160deg, color-mix(in srgb, var(--prism-accent) 92%, #fff), var(--p-strong)) !important;
   border-color: color-mix(in srgb, var(--prism-accent) 70%, #fff) !important;
-  box-shadow: 0 8px 26px color-mix(in srgb, var(--prism-accent) 40%, transparent), inset 0 1px 0 #ffffff59 !important;
 }
-.btn-success { background: #1f4a2d !important; border-color: #6fd68b80 !important; border-radius: 11px; }
-.btn-danger { background: #4d1f22 !important; border-color: #ff7a7a80 !important; color: #ff9a9a !important; border-radius: 11px; }
-.btn.minimal { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
-.btn.minimal:hover { background: #ffffff12 !important; }
+.btn-primary, .pagination .btn.active { box-shadow: 0 8px 26px color-mix(in srgb, var(--prism-accent) 40%, transparent), inset 0 1px 0 #ffffff59 !important; }
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-primary:focus, .btn-secondary:focus, .btn:focus { box-shadow: 0 0 0 3px var(--p-ring) !important; }
+/* Collapse toggles use btn-primary but are plain text in Stash. */
+button.collapse-button.btn-primary, .detail-expand-collapse .btn-primary {
+  background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+.btn-success { background: #1f4a2d !important; border-color: #6fd68b80 !important; color: #bdf0ca !important; }
+.btn-danger { background: #4d1f22 !important; border-color: #ff7a7a80 !important; color: #ffb3b3 !important; }
+.btn-warning { background: #4d3b1a !important; border-color: #f2c46b80 !important; color: #f7dca6 !important; }
+.btn.minimal, a.minimal, button.minimal { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
+.btn.minimal:hover:not(:disabled), a.minimal:hover:not(:disabled), button.minimal:hover:not(:disabled) { background: var(--p-clear-hover) !important; }
 
-.form-control, .text-input, .input-control, .react-select__control, .custom-select, textarea {
-  background: #0000003d !important; border: 1px solid #ffffff1c !important; border-radius: 11px !important;
-  box-shadow: inset 0 1px 3px #00000040 !important; color: var(--p-ink) !important;
+/* ---------- Inputs ---------- */
+.form-control, .text-input, .input-control, div.react-select__control, .custom-select, textarea,
+.clearable-text-field, .scraper-menu .dropdown-menu .scraper-filter-container .clearable-text-field,
+.sort-by-select .dropdown-menu .sort-by-filter-container .clearable-text-field,
+.clearable-text-field-clear, .query-text-field-clear, .text-input + .input-group-append .btn.minimal,
+.input-group-text, .duration-label-input, .age-label-input {
+  background: var(--p-well) !important; border: 1px solid #ffffff1c !important; color: var(--p-ink) !important;
+  box-shadow: inset 0 1px 3px #00000040 !important;
 }
-.form-control:focus, .text-input:focus, .react-select__control--is-focused {
-  border-color: var(--prism-accent) !important;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--prism-accent) 30%, transparent) !important;
-}
-.custom-control-input:checked ~ .custom-control-label::before, .custom-switch .custom-control-input:checked ~ .custom-control-label::before {
-  background: var(--prism-accent) !important; border-color: var(--prism-accent) !important;
-}
+.form-control, .text-input, .input-control, div.react-select__control, .custom-select, .clearable-text-field { border-radius: 11px !important; }
+.clearable-text-field-clear, .query-text-field-clear { border-left: 0 !important; }
+.form-control:focus, .text-input:focus, .input-control:focus, div.react-select__control--is-focused,
+.clearable-text-field:focus, .duration-label-input:focus, .age-label-input:focus,
+.edit-filter-dialog .criterion-list .card .filter-item-header:focus {
+  border-color: var(--prism-accent) !important; box-shadow: 0 0 0 3px var(--p-ring) !important; }
+.react-select__single-value, .react-select__input-container, .react-select__input input { color: var(--p-ink) !important; }
+.react-select__placeholder { color: var(--p-quiet) !important; }
+.react-select__multi-value { background: var(--p-clear) !important; border-radius: 999px !important; }
+.react-select__multi-value__label { color: var(--p-ink) !important; }
+.custom-control-input:checked ~ .custom-control-label::before {
+  background: var(--prism-accent) !important; border-color: var(--prism-accent) !important; }
+.custom-control-label::before { background: var(--p-well); border-color: #ffffff33; }
+.three-state-checkbox.checked svg { color: #6fd68b !important; }
+.three-state-checkbox.not-checked svg { color: #ff7a7a !important; }
 
-/* Tabs and pills. */
-.nav-tabs { border-color: var(--p-edge); }
+/* Range sliders and zoom slider. */
+input[type="range"]::-webkit-slider-runnable-track, .display-mode-menu .zoom-slider::-webkit-slider-runnable-track { background: #ffffff1f !important; border-radius: 99px; }
+input[type="range"]::-moz-range-track, .display-mode-menu .zoom-slider::-moz-range-track { background: #ffffff1f !important; border-radius: 99px; }
+input[type="range"]::-webkit-slider-thumb, .double-range-slider::-webkit-slider-thumb, .display-mode-menu .zoom-slider::-webkit-slider-thumb {
+  background: var(--prism-accent) !important; border-color: var(--prism-accent) !important; box-shadow: 0 0 10px var(--p-ring) !important; }
+input[type="range"]::-moz-range-thumb, .double-range-slider::-moz-range-thumb, .display-mode-menu .zoom-slider::-moz-range-thumb {
+  background: var(--prism-accent) !important; border-color: var(--prism-accent) !important; }
+input[type="range"]::-moz-range-progress { background: var(--prism-accent); }
+
+/* ---------- Tabs, pills, badges, tags ---------- */
+.nav-tabs { border-color: var(--p-edge) !important; }
 .nav-tabs .nav-link { border: 0 !important; border-radius: 10px 10px 0 0; color: var(--p-muted); }
-.nav-tabs .nav-link.active { background: #ffffff12 !important; color: var(--p-ink);
-  box-shadow: inset 0 -2px 0 var(--prism-accent); }
-.badge, .tag-item, .react-select__multi-value {
-  border-radius: 999px !important; background: #ffffff0f !important; border: 1px solid #ffffff1f; color: var(--p-ink) !important;
-}
-.badge-primary, .badge-info { background: color-mix(in srgb, var(--prism-accent) 35%, transparent) !important; }
+.nav-tabs .nav-link:hover { background: var(--p-clear) !important; }
+.nav-tabs .nav-link.active { background: var(--p-clear-hover) !important; box-shadow: inset 0 -2px 0 var(--prism-accent); }
+.nav-tabs .nav-link.active:hover { border-bottom-color: var(--prism-accent) !important; }
+.badge, .tag-item, .badge-secondary, .badge-dark, .badge-light {
+  border-radius: 999px !important; background: var(--p-clear) !important; border: 1px solid #ffffff1f; color: var(--p-ink) !important; }
+.badge-info { background: color-mix(in srgb, var(--prism-accent) 35%, transparent) !important; }
+.tag-item .icon-wrapper, .tag-item .tag-icon { color: var(--p-base) !important; }
+.recommendations-container-edit .recommendation-row, #queue-viewer .current { background: var(--p-tint) !important; }
+.scene-parser-row .badge-items { background: var(--p-clear) !important; }
+.bg-secondary, .bg-dark { background: var(--p-clear) !important; }
+.border-primary { border-color: var(--prism-accent) !important; }
 
-/* Accent details. */
-.progress-bar, .vjs-play-progress, .vjs-volume-level { background: var(--prism-accent) !important; }
-.rating-stars .filled, .rating-number .filled, .o-counter .count { color: var(--p-soft); }
-.scene-card .progress-bar { box-shadow: 0 0 10px var(--prism-accent); }
-:focus-visible { outline-color: var(--prism-accent); }
-h1, h2, h3 { letter-spacing: -.02em; }
+/* ---------- Tables ---------- */
+.table, .table-list table { color: var(--p-ink); }
+.table td, .table th, .table thead th, .scraper-table th, .scraper-table td, .scraper-table tr,
+.markdown table td, .markdown table th, .markdown table tr { border-color: var(--p-hair) !important; }
+.table-striped tr:nth-child(odd) td, .table-striped tbody tr:nth-of-type(odd), .scraper-table tr:nth-child(2n),
+.markdown table tr:nth-child(2n) { background: #ffffff06 !important; }
+.table-list tbody tr:hover, .table-hover tbody tr:hover { background: var(--p-clear) !important; }
+.table-list .newline-list.overflowable:hover, .table-list .comma-list.overflowable:hover {
+  background: var(--p-panel-2) !important; border-color: var(--p-edge) !important; }
+.border-row { background: var(--p-edge) !important; }
+.markdown blockquote, .markdown pre, .markdown code, .migration-notes > div { background: var(--p-well) !important; border-radius: 8px; }
+
+/* ---------- Accent details ---------- */
+.progress { background: #ffffff14 !important; }
+.progress-bar, .grid-card .progress-indicator, .vjs-play-progress, .vjs-volume-level, .bg-info { background: var(--prism-accent) !important; }
+.grid-card .progress-bar { background: #ffffff26 !important; }
+.grid-card .progress-indicator { box-shadow: 0 0 10px var(--prism-accent); }
+.rating-stars .filled, .rating-number .filled { color: var(--p-soft); }
+.hover-scrubber .hover-scrubber-indicator .hover-scrubber-indicator-marker { background: color-mix(in srgb, var(--prism-accent) 70%, transparent) !important; }
+#scrubber-current-position { background: var(--prism-accent) !important; box-shadow: 0 0 8px var(--prism-accent); }
+.scrubber-tags-background { background: var(--p-panel-2) !important; }
+.scrubber-tag { background: var(--p-base) !important; border: 1px solid var(--p-edge); }
+.scrubber-tag::after { border-top-color: var(--p-base) !important; }
+.scrubber-tag:hover { background: var(--p-panel-2) !important; }
+.video-js .vjs-marker { background: color-mix(in srgb, var(--prism-accent) 70%, #000) !important; }
+.video-js .vjs-marker-range { background: color-mix(in srgb, var(--prism-accent) 45%, transparent) !important; }
+.Lightbox { background: color-mix(in srgb, var(--p-bg) 88%, transparent) !important; backdrop-filter: var(--p-blur); }
+.wall .wall-item-text { background: linear-gradient(#0000, color-mix(in srgb, var(--p-base) 85%, transparent)) !important; color: var(--p-ink) !important; }
+
+/* Scrollbars. */
+body ::-webkit-scrollbar-track { background: transparent !important; }
+body ::-webkit-scrollbar-thumb { background: #ffffff1f !important; border-radius: 99px; }
+body ::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--prism-accent) 60%, transparent) !important; }
+html { scrollbar-color: #ffffff2a transparent; }
 
 /* No blur where the system asks for less transparency. */
 @media (prefers-reduced-transparency: reduce) {
-  .navbar.bg-dark, .card, .detail-header, .modal-content, .dropdown-menu, .popover { backdrop-filter: none !important; background: var(--p-panel) !important; }
+  * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .card, .detail-header, .filtered-list-toolbar, .navbar.top-nav, .modal-content, .dropdown-menu, .popover { background: var(--p-panel) !important; }
 }
