@@ -170,13 +170,18 @@ button.collapse-button.btn-primary, .detail-expand-collapse .btn-primary {
 .form-control, .text-input, .input-control, div.react-select__control, .custom-select, textarea,
 .clearable-text-field, .scraper-menu .dropdown-menu .scraper-filter-container .clearable-text-field,
 .sort-by-select .dropdown-menu .sort-by-filter-container .clearable-text-field,
-.clearable-text-field-clear, .query-text-field-clear, .text-input + .input-group-append .btn.minimal,
+.text-input + .input-group-append .btn.minimal,
 .input-group-text, .duration-label-input, .age-label-input {
   background: var(--p-well) !important; border: 1px solid #ffffff1c !important; color: var(--p-ink) !important;
   box-shadow: inset 0 1px 3px #00000040 !important;
 }
 .form-control, .text-input, .input-control, div.react-select__control, .custom-select, .clearable-text-field { border-radius: 11px !important; }
-.clearable-text-field-clear, .query-text-field-clear { border-left: 0 !important; }
+.clearable-text-field, .query-text-field { width: 100%; min-height: calc(1.5em + .75rem + 2px); padding: .375rem 2.25rem .375rem .75rem; }
+.clearable-input-group { flex-grow: 1; min-width: 12rem; }
+/* The clear (x) button sits inside the field: keep it bare. */
+.clearable-text-field-clear, .query-text-field-clear, .sort-by-select .dropdown-menu .sort-by-filter-container .clearable-text-field-clear {
+  background: transparent !important; border: 0 !important; box-shadow: none !important; color: var(--p-muted) !important; }
+.clearable-text-field-clear:hover, .query-text-field-clear:hover { color: var(--p-ink) !important; }
 .form-control:focus, .text-input:focus, .input-control:focus, div.react-select__control--is-focused,
 .clearable-text-field:focus, .duration-label-input:focus, .age-label-input:focus,
 .edit-filter-dialog .criterion-list .card .filter-item-header:focus {
