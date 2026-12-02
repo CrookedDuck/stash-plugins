@@ -1,0 +1,8 @@
+name: Marker Annotation Workflow
+version: 0.1.0
+description: Find scenes from scene-level hints and add action markers using Stash's native scene player. Participant/player metadata is inherited from scenes.
+ui:
+  javascript:
+    - markerAnnotator.js
+  css:
+    - markerAnnotator.css

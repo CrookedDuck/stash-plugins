@@ -1,0 +1,14 @@
+name: Stash Music Recognition
+version: 0.4.0
+description: Identify music at the current video playback position using ShazamIO.
+ui:
+  javascript:
+    - config.js
+    - player.js
+  css:
+    - player.css
+  csp:
+    connect-src:
+      - http://localhost:8765
+      - http://127.0.0.1:8765
+      - http://192.168.178.24:8765

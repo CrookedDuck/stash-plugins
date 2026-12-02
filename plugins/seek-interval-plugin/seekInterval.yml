@@ -1,0 +1,10 @@
+name: Custom Seek Interval
+description: Set how many seconds the Left and Right arrow keys seek in the Stash scene player.
+version: 1.0.0
+ui:
+  javascript:
+    - seekInterval.js
+settings:
+  seek_seconds:
+    displayName: Arrow-key seek interval (seconds)
+    type: NUMBER

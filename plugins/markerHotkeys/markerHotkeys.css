@@ -1,0 +1,87 @@
+/* Compact overlay aligned to the top-left of .scene-player-container. */
+.scene-player-container.marker-hotkeys-positioned {
+  position: relative;
+}
+.scene-player-container > .marker-hotkeys-toolbar {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 50;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  justify-content: flex-start;
+  gap: 4px;
+  width: calc(100% - 16px);
+  max-height: min(45%, 280px);
+  overflow: auto;
+  padding: 5px;
+  background: rgba(14, 17, 21, 0.73);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+  box-shadow: 0 2px 8px #0006;
+  backdrop-filter: blur(4px);
+  scrollbar-width: thin;
+}
+.scene-player-container .marker-hotkeys-button {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  max-width: 100%;
+  min-height: 25px;
+  padding: 3px 8px;
+  border: 1px solid #65717d;
+  border-radius: 3px;
+  background: #343c45;
+  color: #f6f8fa;
+  font: 12px/1.4 system-ui, sans-serif;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.scene-player-container .marker-hotkeys-button:hover {
+  border-color: #c5d0dc;
+  background: #4a5562;
+}
+.scene-player-container .marker-hotkeys-button:focus-visible {
+  outline: 2px solid #b3d5ff;
+  outline-offset: 1px;
+}
+.scene-player-container .marker-hotkeys-button--pending {
+  opacity: 0.65;
+  cursor: progress;
+}
+.scene-player-container .marker-hotkeys-button--created {
+  border-color: #43ca80;
+  background: #1c593c;
+}
+.scene-player-container .marker-hotkeys-empty {
+  color: #f5f5f5;
+  font: 12px/1.5 system-ui, sans-serif;
+}
+.marker-hotkeys-notices {
+  position: fixed;
+  right: 18px;
+  bottom: 22px;
+  z-index: 2147483000;
+  width: min(360px, calc(100vw - 36px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.marker-hotkeys-notice {
+  padding: 11px 14px;
+  color: #f8fafc;
+  background: #25313c;
+  border-left: 3px solid #46c784;
+  border-radius: 4px;
+  box-shadow: 0 5px 18px #0008;
+  font: 13px/1.4 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.marker-hotkeys-notice--error {
+  border-left-color: #ef7474;
+}

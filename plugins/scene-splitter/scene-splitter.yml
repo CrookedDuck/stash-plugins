@@ -1,0 +1,12 @@
+name: Scene Splitter & Exporter
+description: Marker-based batch scene export with FFmpeg settings.
+version: 0.2.0
+ui:
+  javascript:
+    - scene-splitter.js
+  assets:
+    /: static
+  csp:
+    connect-src:
+      - "http://*:8787"
+      - "https://*:8787"

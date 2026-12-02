@@ -1,0 +1,13 @@
+name: Marker Buttons
+description: Create scene markers from a configurable, wrapping tag-button toolbar in the scene player.
+version: 1.4.0
+ui:
+  javascript:
+    - markerHotkeys.js
+  css:
+    - markerHotkeys.css
+settings:
+  tags:
+    displayName: "Tags (comma-separated list)"
+    description: "Enter identifiers separated by commas, e.g. CLOSE_UP, OUTDOOR_SCENE, POV_SHOT. Buttons keep the identifiers. Existing tag names/aliases are reused; new tags are created with readable names and the identifiers as aliases. JSON arrays are also supported."
+    type: STRING

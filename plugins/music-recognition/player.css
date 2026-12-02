@@ -1,0 +1,25 @@
+/* Scene sidebar tab, adjacent to Details / Edit. */
+#smr-widget.smr-tab { display: flex; align-items: stretch; }
+#smr-widget .nav-link { background: transparent; border: 0; color: inherit; cursor: pointer; white-space: nowrap; }
+#smr-widget .nav-link:hover, #smr-widget .nav-link[aria-expanded="true"] { color: var(--bs-primary, #8dd9ff); }
+/* The result panel is portaled to document.body, avoiding sidebar clipping. */
+#smr-panel { position: fixed; z-index: 2147483000; width: min(360px, calc(100vw - 24px));
+  box-sizing: border-box; display: flex; flex-direction: column; gap: 8px;
+  background: #171b21; color: #fff; padding: 12px; border: 1px solid #596779;
+  border-radius: 6px; box-shadow: 0 5px 25px #000a; }
+#smr-panel[hidden] { display: none !important; }
+#smr-panel .smr-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#smr-panel button { display: inline-block; background: #304253; color: #fff; border: 1px solid #61778b;
+  border-radius: 4px; padding: 7px 11px; cursor: pointer; }
+#smr-panel button:hover { background: #405d75; }
+#smr-panel button:disabled { opacity: .5; cursor: wait; }
+#smr-panel button[hidden] { display: none !important; }
+#smr-panel #smr-message { font-size: 13px; color: #ddd; overflow-wrap: anywhere; }
+#smr-panel #smr-message:empty { display: none; }
+#smr-panel #smr-message.smr-error { color: #ff9f9f; }
+#smr-panel a { color: #8dd9ff; }
+
+#smr-panel #smr-preview { font-size: 12px; color: #aebeca; overflow-wrap: anywhere; }
+#smr-panel #smr-save:disabled { opacity: .38; cursor: not-allowed; }
+
+#smr-panel #smr-preview { white-space: pre-line; }
