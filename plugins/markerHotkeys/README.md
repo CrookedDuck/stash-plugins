@@ -9,7 +9,7 @@ The toolbar wraps into multiple rows and supports long lists (e.g. 40+ identifie
 1. Extract the ZIP and copy/replace the `markerHotkeys` folder inside your Stash plugins directory. Do not rename the folder; it preserves the existing plugin ID and settings.
    - Linux native: commonly `~/.stash/plugins/markerHotkeys/`
    - Windows: `%USERPROFILE%\\.stash\\plugins\\markerHotkeys\\`
-   - Synology / Docker: under the host folder mounted as Stash's configuration directory, `plugins/markerHotkeys/`
+   - Docker: under the host folder mounted as Stash's configuration directory, `plugins/markerHotkeys/`
 2. In Stash, open **Settings → Plugins → Reload plugins**.
 3. Reload the browser tab, and enable **Marker Buttons** if necessary.
 4. In **Settings → Plugins → Marker Buttons**, set **Tags (comma-separated list)**.

@@ -2,10 +2,10 @@
 
 A tiny **UI-only** Stash plugin to change the normal Left/Right arrow-key seeking distance on the scene player. No backend container, Python, FFmpeg, external dependencies, or additional port needed.
 
-## Install on Synology
+## Install
 
 1. Extract the ZIP.
-2. Locate the **Stash plugins folder** in File Station (the directory mapped as your Stash container's plugins directory, e.g. `/volume1/docker/stash/config/plugins/`).
+2. Locate the **Stash plugins folder** (by default `~/.stash/plugins/`; in Docker, the `plugins` folder inside the directory mounted as Stash's config).
 3. Copy `seekInterval.yml` and `seekInterval.js` side-by-side into that directory.
 4. In **Stash → Settings → Plugins**, select **Reload Plugins**.
 5. Open **Custom Seek Interval** in the installed plugins list and set **Arrow-key seek interval (seconds)** to `5` (or `1`, `2`, `10`, etc.). Save.
@@ -45,4 +45,4 @@ window.__stashCustomSeekInterval.refresh()
 - If saved settings are unavailable, the plugin uses the default of 5 seconds and prints a warning in the browser console.
 - If viewing Stash through a reverse proxy, the plugin uses Stash's `<base>` URL to access GraphQL.
 
-**Note:** This is a user-interface plugin; no Synology Container Manager build or redeploy is necessary.
+**Note:** This is a user-interface plugin; no container rebuild or redeploy is necessary.
