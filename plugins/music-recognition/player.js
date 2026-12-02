@@ -12,7 +12,7 @@
   let lookupAttemptedScene = null;
 
   const diagnostic = {
-    version: '0.8.0', sceneId: null, mounted: false,
+    version: '0.5.0', sceneId: null, mounted: false,
     playerFound: false, location: 'scene-tabs', lastError: null,
   };
   window.StashMusicRecognition = diagnostic;
@@ -34,12 +34,34 @@
     status.classList.toggle('smr-error', error);
   }
 
-  function getBase() {
-    return ((window.StashMusicRecognitionConfig || {}).backendUrl || 'http://localhost:8765').replace(/\/$/, '');
+  const PLUGIN_ID = 'stashMusicRecognition';
+  const DEFAULT_BACKEND = 'http://localhost:8765';
+
+  function graphqlURL() {
+    // Honour Stash's <base href>, so reverse-proxy subpaths keep working.
+    return new URL('graphql', document.baseURI).toString();
+  }
+
+  // Backend URL comes from Settings > Plugins > Stash Music Recognition.
+  async function getBase() {
+    let configured = '';
+    try {
+      const response = await fetch(graphqlURL(), {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({query: 'query MusicRecognitionSettings { configuration { plugins } }'}),
+      });
+      const result = await response.json();
+      configured = result?.data?.configuration?.plugins?.[PLUGIN_ID]?.backend_url;
+    } catch (error) {
+      console.warn('[Stash Music Recognition] Settings unavailable; using default backend.', error);
+    }
+    return (typeof configured === 'string' && configured.trim() ? configured.trim() : DEFAULT_BACKEND).replace(/\/$/, '');
   }
 
   async function api(path, body) {
-    const response = await fetch(getBase() + path, {
+    const response = await fetch(await getBase() + path, {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify(body),
@@ -152,7 +174,7 @@
     const query = `mutation MusicRecognitionSaveTrack($input: SceneUpdateInput!) {
       sceneUpdate(input: $input) { id custom_fields }
     }`;
-    const response = await fetch(`${window.location.origin}/graphql`, {
+    const response = await fetch(graphqlURL(), {
       method: 'POST',
       credentials: 'same-origin',
       headers: { 'Content-Type': 'application/json' },

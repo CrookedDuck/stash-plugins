@@ -7,8 +7,11 @@ cd "$(dirname "$0")"
 rm -rf dist && mkdir dist
 : > dist/index.yml
 for dir in plugins/*/; do
-  id=$(basename "$dir"); yml="$dir$id.yml"
-  [ -f "$yml" ] || continue
+  # Stash takes the plugin ID from the manifest's file name, not the folder name.
+  ymls=("$dir"*.yml)
+  [ -f "${ymls[0]}" ] || continue
+  if [ "${#ymls[@]}" -ne 1 ]; then echo "skipping $dir: expected one .yml, found ${#ymls[@]}" >&2; continue; fi
+  yml="${ymls[0]}"; id=$(basename "$yml" .yml)
   name=$(sed -n 's/^name: *//p' "$yml")
   desc=$(sed -n 's/^description: *//p' "$yml")
   ver=$(sed -n 's/^version: *//p' "$yml")

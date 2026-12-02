@@ -1,12 +1,19 @@
 name: Scene Splitter & Exporter
 description: Marker-based batch scene export with FFmpeg settings.
-version: 0.2.0
+version: 0.3.0
 ui:
   javascript:
     - scene-splitter.js
   assets:
     /: static
   csp:
+    # Any host on the default worker port. If backend_url uses another port or
+    # an HTTPS reverse proxy, add its origin here as well.
     connect-src:
       - "http://*:8787"
       - "https://*:8787"
+settings:
+  backend_url:
+    displayName: Exporter worker URL
+    description: "Base URL of the FFmpeg export worker, e.g. https://media.example.org/splitter. Empty means this Stash host on port 8787. A URL on another port needs its origin added to ui.csp.connect-src in this plugin's yml."
+    type: STRING
